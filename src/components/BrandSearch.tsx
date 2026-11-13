@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { fetchTrending, trackSearch, type TrendingTerm } from '../lib/searchApi';
 
 interface SearchItem {
   title: string;
@@ -42,6 +43,18 @@ const searchIndex: SearchItem[] = [
   },
 ];
 
+// Always shown first. Edit freely -- these never depend on the backend.
+const pinnedPopular: { label: string; to: string; external?: boolean }[] = [
+  { label: 'presentation template', to: '/touchpoints' },
+  { label: 'colour palette', to: '/visual-identity' },
+  { label: 'approval', to: 'mailto:corpcom@suzlon.com', external: true },
+];
+const MAX_TRENDING = 3;
+
+function matches(item: SearchItem, q: string) {
+  return item.title.toLowerCase().includes(q) || item.keywords.toLowerCase().includes(q) || item.description.toLowerCase().includes(q);
+}
+
 export default function BrandSearch() {
   const [value, setValue] = useState('');
   const [open, setOpen] = useState(false);
@@ -49,12 +62,39 @@ export default function BrandSearch() {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
+  const [trending, setTrending] = useState<TrendingTerm[]>([]);
+  const lastTracked = useRef('');
+
   const query = value.toLowerCase().trim();
-  const results = query
-    ? searchIndex.filter(
-        (item) => item.title.toLowerCase().includes(query) || item.keywords.toLowerCase().includes(query) || item.description.toLowerCase().includes(query),
-      )
-    : [];
+  const results = query ? searchIndex.filter((item) => matches(item, query)) : [];
+
+  // Load trending searches once; ignore failures (hardcoded links still render).
+  useEffect(() => {
+    const ctrl = new AbortController();
+    fetchTrending(ctrl.signal).then(setTrending);
+    return () => ctrl.abort();
+  }, []);
+
+  // Trending chips = server terms that aren't already pinned and still match something on this site.
+  const pinnedLabels = pinnedPopular.map((p) => p.label.toLowerCase());
+  const trendingChips = trending
+    .filter((t) => !pinnedLabels.includes(t.term.toLowerCase()) && searchIndex.some((i) => matches(i, t.term.toLowerCase())))
+    .slice(0, MAX_TRENDING);
+
+  // Count a search only when the user commits to it (Enter / button / clicking a result), once per term per burst.
+  const commit = (term: string) => {
+    const t = term.trim().toLowerCase();
+    if (t.length < 2 || t === lastTracked.current) return;
+    lastTracked.current = t;
+    trackSearch(t, searchIndex.filter((i) => matches(i, t)).length);
+  };
+
+  const runSearch = (term: string) => {
+    setValue(term);
+    setOpen(true);
+    commit(term);
+    inputRef.current?.focus();
+  };
 
   // Close when clicking outside
   useEffect(() => {
@@ -83,6 +123,12 @@ export default function BrandSearch() {
           onClick={() => {
             if (value.trim().length > 0) setOpen(true);
           }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              setOpen(query.length > 0);
+              commit(value);
+            }
+          }}
         />
         <button
           ref={buttonRef}
@@ -91,6 +137,7 @@ export default function BrandSearch() {
           onClick={(e) => {
             e.preventDefault();
             setOpen(query.length > 0);
+            commit(value);
           }}
         >
           Search
@@ -101,7 +148,7 @@ export default function BrandSearch() {
         {query.length > 0 &&
           (results.length > 0 ? (
             results.map((item) => (
-              <Link key={item.to} to={item.to} className="search-result-item">
+              <Link key={item.to} to={item.to} className="search-result-item" onClick={() => commit(value)}>
                 <span className="search-result-title">{item.title}</span>
                 <span className="search-result-desc">{item.description}</span>
               </Link>
@@ -112,8 +159,21 @@ export default function BrandSearch() {
       </div>
 
       <div className="search-hint">
-        Popular: <Link to="/touchpoints">presentation template</Link>, <Link to="/visual-identity">colour palette</Link>,{' '}
-        <a href="mailto:corpcom@suzlon.com">approval</a>
+        Popular:{' '}
+        {pinnedPopular.map((p, i) => (
+          <span key={p.label}>
+            {p.external ? <a href={p.to}>{p.label}</a> : <Link to={p.to}>{p.label}</Link>}
+            {i < pinnedPopular.length - 1 || trendingChips.length > 0 ? ',' : ''}
+          </span>
+        ))}
+        {trendingChips.map((t, i) => (
+          <span key={t.term}>
+            <button type="button" className="search-hint-chip" onClick={() => runSearch(t.term)}>
+              {t.term}
+            </button>
+            {i < trendingChips.length - 1 ? ',' : ''}
+          </span>
+        ))}
       </div>
     </div>
   );

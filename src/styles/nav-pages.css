@@ -31,9 +31,13 @@ body {
     
     color: var(--white);
     
-    /* Forces the section to take up the full height of the viewport */
-    height: 40vh; 
-    min-height: 40vh;
+    /* Height follows the banner artwork's own proportions (set per page via --hero-ratio),
+       so the full image is always visible -- never cropped by a viewport-based height.
+       The banners are ultra-wide (3810x743), so on tall/short windows a fixed vh height used to cut them off. */
+    height: auto;
+    min-height: 0;
+    aspect-ratio: var(--hero-ratio, 3810 / 743);
+    max-height: 36rem; /* only bites on ultra-wide monitors (>~2900px) */
  
     /* Layout: Left-aligned to match the design */
     display: flex;
@@ -97,8 +101,12 @@ body {
 @media (max-width: 768px) {
     .page-hero {
         background-attachment: scroll;
-        height: 80vh;
-        min-height: auto;
+        /* a 5:1 strip would be only ~75px tall on a phone and the title would not fit,
+           so phones get a fixed minimum height and the artwork is centred (sides trimmed) */
+        aspect-ratio: auto;
+        height: auto;
+        min-height: 16rem;
+        max-height: none;
     }
 }
 

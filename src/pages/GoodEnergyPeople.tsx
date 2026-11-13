@@ -9,7 +9,7 @@ export default function GoodEnergyPeople() {
     <>
       <PageStyle css={[navPagesCss, pageCss]} />
       <main className="editorial-main mt-0 pt-0">
-        <section className="page-hero mt-0 mb-0 p-[6rem_8%] [background:url(/Homepage%20Images/Good%20energy%20people.png)] [background-size:cover] [background-position:center] [background-repeat:no-repeat] w-[100vw] relative left-[50%] right-[50%] ml-[-50vw] mr-[-50vw] box-border">
+        <section className="page-hero [--hero-ratio:1599/358] mt-0 mb-0 p-[6rem_8%] [background:url(/Homepage%20Images/Good%20energy%20people.png)] [background-size:cover] [background-position:center] [background-repeat:no-repeat] w-[100vw] relative left-[50%] right-[50%] ml-[-50vw] mr-[-50vw] box-border">
           <div className="page-hero-content reveal text-center m-[0_auto] max-w-[1200px]">
             <h1 className="mb-2 leading-[1.2] text-white">Good energy people</h1>
             <p className="mt-0 text-[1.2rem] leading-[1.6] text-white">

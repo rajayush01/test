@@ -56,7 +56,7 @@ export default function Home() {
           </div>
         </section>
         <ManifestoCarousel>
-          <div className="carousel-slide [background-image:linear-gradient(to_right,_rgba(0,_0,_0,_0.85)_0%,_rgba(0,_0,_0,_0)_65%),_url(/Homepage%20Images/Manifesto%20Image.png)] [background-size:cover] [background-position:center] w-[100%] min-h-[60vh] relative flex items-center box-border">
+          <div className="carousel-slide [background-image:linear-gradient(to_right,_rgba(0,_0,_0,_0.85)_0%,_rgba(0,_0,_0,_0)_65%),_url(/Homepage%20Images/Manifesto%20Image.png)]">
             <div className="evolving-content-wrapper flex items-center justify-start w-[100%] max-w-[1650px] m-[0_auto] p-[0_4rem] box-border">
               <div className="evolving-text-group text-left max-w-[550px]">
                 <h2>
@@ -76,7 +76,7 @@ export default function Home() {
             </div>
           </div>
           <div
-            className="carousel-slide [background-size:cover] [background-position:center] w-[100%] min-h-[60vh] relative flex items-center box-border"
+            className="carousel-slide"
             style={{
               backgroundImage:
                 "linear-gradient(to right, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 65%), url('/Homepage%20Images/SUZLON%20IS%20EVOLVING%20(2).jpg')",
@@ -109,7 +109,7 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <div className="carousel-slide [background-image:linear-gradient(to_right,_rgba(0,_0,_0,_0.8)_0%,_rgba(0,_0,_0,_0)_55%),_url(/Homepage%20Images/WindSolarStorage%202.jpg)] [background-size:cover] [background-position:center] w-[100%] min-h-[60vh] relative flex items-center box-border">
+          <div className="carousel-slide [background-image:linear-gradient(to_right,_rgba(0,_0,_0,_0.8)_0%,_rgba(0,_0,_0,_0)_55%),_url(/Homepage%20Images/WindSolarStorage%202.jpg)]">
             <div className="evolving-content-wrapper flex items-center justify-start w-[100%] max-w-[1650px] m-[0_auto] p-[0_4rem] box-border">
               <div className="evolving-text-group text-left max-w-[750px]">
                 <h2>
