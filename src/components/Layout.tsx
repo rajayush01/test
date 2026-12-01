@@ -1,9 +1,12 @@
 import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Header from './Header';
+import Footer from './Footer';
+import { useAssetProtection } from '../hooks/useAssetProtection';
 
 export default function Layout() {
   const { pathname, hash } = useLocation();
+  useAssetProtection();
 
   // New page → start at the top, or jump to the #section the link points at (instant, so it lands exactly)
   useEffect(() => {
@@ -22,6 +25,7 @@ export default function Layout() {
     <>
       <Header />
       <Outlet />
+      <Footer />
     </>
   );
 }

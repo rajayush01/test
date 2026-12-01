@@ -34,7 +34,7 @@ const Slide = memo(function Slide({ url, blinkFirst, clone }: { url: string; bli
       : ({ position: 'absolute', top: 0, left: 0, opacity: blinkFirst ? 1 : 0, display: blinkFirst ? 'flex' : 'none' } as const);
   return (
     <div className={`slide-item${clone ? ' slide-clone' : ''}`} style={style}>
-      {url.toLowerCase().endsWith('.mp4') ? <video src={url} autoPlay loop muted playsInline /> : <img src={url} alt="Showcase Media" />}
+      {url.toLowerCase().endsWith('.mp4') ? <video src={url} autoPlay loop muted playsInline /> : <img src={url} alt="Showcase Media" draggable={false} />}
     </div>
   );
 });

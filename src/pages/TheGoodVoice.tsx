@@ -11,57 +11,49 @@ export default function TheGoodVoice() {
     <>
       <PageStyle css={[navPagesCss, pageCss]} />
       <main className="editorial-main mt-0 pt-0 bg-transparent">
-        <section className="page-hero mt-0 mb-0 p-[6rem_8%] [background:linear-gradient(rgba(0,_0,_0,_0.5),_rgba(0,_0,_0,_0.5)),_url(/Homepage%20Images/Speak%20with%20good.jpg)] [background-size:cover] [background-position:center] [background-repeat:no-repeat] w-[100vw] relative left-[50%] right-[50%] ml-[-50vw] mr-[-50vw] box-border">
-          <div className="page-hero-content reveal text-center m-[0_auto] max-w-[1200px]">
-            <h1 className="mb-2 leading-[1.2] text-white">Speak with Goodness</h1>
-            <p className="mt-0 text-[1.2rem] leading-[1.6] text-white">
-              Establishing our verbal identity, tone of voice, and the core principles for writing the Suzlon way.
-            </p>
+        <section className="page-hero voice-hero">
+          <div className="page-hero-content reveal">
+            <h1>Speak with Goodness</h1>
+            <p>Establishing our verbal identity, tone of voice, and the core principles for writing the Suzlon way.</p>
           </div>
         </section>
-        <div className="voice-grid reveal">
-          <div id="tone-of-voice" className="voice-text-card">
-            <div className="embedded-banner">
-              <div className="banner-text-content">
+
+        <div className="voice-grid">
+          <article id="tone-of-voice" className="voice-card reveal">
+            <div className="voice-card__inner">
+              <div className="voice-card__body">
                 <h3>Tone of Voice</h3>
                 <p>
                   Our voice is progressive, authoritative yet approachable, and deeply purposeful. We speak with the confidence of an
                   industry leader driving a sustainable future.
                 </p>
-                <div className="voice-actions">
-                  <a className="contact-btn" href="/Homepage Images/Suzlon Tone of Voice.pdf" target="_blank">
-                    Tone of Voice Guide (.PDF) <span className="arrow">→</span>
-                  </a>
-                </div>
+                <a className="contact-btn" href="/Homepage Images/Suzlon Tone of Voice.pdf" target="_blank" rel="noreferrer">
+                  Tone of Voice Guide (.PDF) <span className="arrow">→</span>
+                </a>
               </div>
-              <div className="banner-image-content chamfer-image-cut">
-                <img src="/Homepage Images/Main Banner - Copy.jpg" alt="Tone of Voice Preview" />
+              <div className="voice-card__media">
+                <img src="/Homepage Images/Main Banner - Copy.jpg" alt="Tone of Voice preview" loading="lazy" draggable={false} />
               </div>
             </div>
-          </div>
-          <div id="brand-voice" className="voice-text-card">
-            <div className="embedded-banner alt-tone p-[0_4rem_0_0] [grid-template-columns:1fr_1.2fr]">
-              <div className="banner-image-content chamfer-image-cut m-0 p-0">
-                <img
-                  className="m-0 block w-[100%] h-[100%] object-cover"
-                  src="/Homepage Images/WorkWithTheBest - Copy.jpg"
-                  alt="Brand Voice Preview"
-                />
+          </article>
+
+          <article id="brand-voice" className="voice-card voice-card--alt reveal">
+            <div className="voice-card__inner">
+              <div className="voice-card__media">
+                <img src="/Homepage Images/WorkWithTheBest - Copy.jpg" alt="Brand Voice preview" loading="lazy" draggable={false} />
               </div>
-              <div className="banner-text-content">
+              <div className="voice-card__body">
                 <h3>Brand Voice</h3>
                 <p>
                   Clear, concise, and structured. Guidelines on active voice, plain English standards, and formatting terminology to ensure
                   consistent communication across all channels.
                 </p>
-                <div className="voice-actions">
-                  <a className="contact-btn" href="/Homepage Images/Suzlon Brand Voice.pdf" target="_blank">
-                    Brand Voice Guide (.PDF) <span className="arrow">→</span>
-                  </a>
-                </div>
+                <a className="contact-btn" href="/Homepage Images/Suzlon Brand Voice.pdf" target="_blank" rel="noreferrer">
+                  Brand Voice Guide (.PDF) <span className="arrow">→</span>
+                </a>
               </div>
             </div>
-          </div>
+          </article>
         </div>
       </main>
       <footer className="support-section reveal">

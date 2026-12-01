@@ -20,7 +20,7 @@ export default function Header() {
     <header className="main-header">
       <div className="logo">
         <Link to="/">
-          <img src="/Homepage Images/Asset 1@2x-8.png" alt="Suzlon Logo" className="md:h-[45px] h-[35px] border-none" />
+          <img src="/Homepage Images/Suzlon-logo/Suzlon-logo-JPG.jpg" alt="Suzlon Logo" className="md:h-[45px] h-[35px] border-none" />
         </Link>
       </div>
 

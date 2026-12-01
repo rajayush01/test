@@ -399,9 +399,6 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <footer className="support-section">
-        <p>© 2026 Suzlon Energy Ltd. All Rights Reserved</p>
-      </footer>
     </>
   );
 }
