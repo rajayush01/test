@@ -2,11 +2,12 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 
 const NAV = [
+  { to: '/good-energy-people', label: 'The Good Energy People' },
   { to: '/the-good-identity', label: 'The Good Identity' },
   { to: '/the-good-expression', label: 'The Good Expression' },
   { to: '/touchpoints', label: 'Good at Every Touchpoint' },
   { to: '/the-good-voice', label: 'Speak with Goodness' },
-  { to: '/good-energy-people', label: 'The Good Energy People' },
+  { to: '/good-work-gallery', label: 'Good Work Gallery' },
 ];
 
 export default function Header() {

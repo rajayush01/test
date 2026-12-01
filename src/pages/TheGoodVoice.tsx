@@ -20,7 +20,7 @@ export default function TheGoodVoice() {
           </div>
         </section>
         <div className="voice-grid reveal">
-          <div className="voice-text-card">
+          <div id="tone-of-voice" className="voice-text-card">
             <div className="embedded-banner">
               <div className="banner-text-content">
                 <h3>Tone of Voice</h3>
@@ -39,7 +39,7 @@ export default function TheGoodVoice() {
               </div>
             </div>
           </div>
-          <div className="voice-text-card">
+          <div id="brand-voice" className="voice-text-card">
             <div className="embedded-banner alt-tone p-[0_4rem_0_0] [grid-template-columns:1fr_1.2fr]">
               <div className="banner-image-content chamfer-image-cut m-0 p-0">
                 <img

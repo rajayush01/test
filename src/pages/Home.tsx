@@ -27,34 +27,62 @@ export default function Home() {
           </div>
         </section>
         <BrandSearch />
-        <section className="journeys-section">
-          <div className="journeys-grid">
-            <Link className="journey-card cut-top-right" to="/the-good-identity">
-              <span className="need">I need a logo or template</span>
-              <div className="action-row">
-                <span className="action">Create with Confidence</span> <span className="arrow">→</span>
-              </div>
-            </Link>{' '}
-            <Link className="journey-card cut-top-right" to="/the-good-voice">
-              <span className="need">I'm creating communication</span>
-              <div className="action-row">
-                <span className="action">Speak with Goodness</span> <span className="arrow">→</span>
-              </div>
-            </Link>{' '}
-            <Link className="journey-card cut-top-right" to="/touchpoints">
-              <span className="need">I need inspiration/examples</span>
-              <div className="action-row">
-                <span className="action">Brand in Action</span> <span className="arrow">→</span>
-              </div>
-            </Link>{' '}
-            <Link className="journey-card cut-top-right" to="/good-energy-people">
-              <span className="need">I am new to suzlon culture</span>
-              <div className="action-row">
-                <span className="action">Live our culture</span> <span className="arrow">→</span>
-              </div>
-            </Link>
-          </div>
-        </section>
+        
+<section className="journeys-section">
+  <div className="journeys-grid">
+    <Link className="journey-card cut-top-right" to="/good-energy-people">
+      <span className="need">
+        I’m new to Suzlon culture and need values, behaviours, posters or films
+      </span>
+      <div className="action-row">
+        <span className="action">Good Energy People</span>
+        <span className="arrow">→</span>
+      </div>
+    </Link>
+
+    <Link className="journey-card cut-top-right" to="/the-good-identity">
+      <span className="need">I need a logo or asset</span>
+      <div className="action-row">
+        <span className="action">Create with Confidence</span>
+        <span className="arrow">→</span>
+      </div>
+    </Link>
+
+    <Link className="journey-card cut-top-right" to="/the-good-expression">
+      <span className="need">I need icons or images</span>
+      <div className="action-row">
+        <span className="action">Express with Meaning</span>
+        <span className="arrow">→</span>
+      </div>
+    </Link>
+
+    <Link className="journey-card cut-top-right" to="/touchpoints">
+      <span className="need">I need templates</span>
+      <div className="action-row">
+        <span className="action">Good at every touchpoint</span>
+        <span className="arrow">→</span>
+      </div>
+    </Link>
+
+    <Link className="journey-card cut-top-right" to="/the-good-voice">
+      <span className="need">
+        I’m writing communication and need guidance
+      </span>
+      <div className="action-row">
+        <span className="action">Speak with Goodness</span>
+        <span className="arrow">→</span>
+      </div>
+    </Link>
+
+    <Link className="journey-card cut-top-right" to="/good-work-gallery">
+      <span className="need">I need inspiration / examples</span>
+      <div className="action-row">
+        <span className="action">Good Work Gallery</span>
+        <span className="arrow">→</span>
+      </div>
+    </Link>
+  </div>
+</section>
         <ManifestoCarousel>
           <div className="carousel-slide [background-image:linear-gradient(to_right,_rgba(0,_0,_0,_0.85)_0%,_rgba(0,_0,_0,_0)_65%),_url(/Homepage%20Images/Manifesto%20Image.png)]">
             <div className="evolving-content-wrapper flex items-center justify-start w-[100%] max-w-[1650px] m-[0_auto] p-[0_4rem] box-border">
@@ -231,8 +259,8 @@ export default function Home() {
             </div>
           </div>
           <div className="boap-row-yellow bg-prime-yellow p-[4rem_0]">
-            <div className="boap-container max-w-[1200px] m-[0_auto] p-[0_2rem]">
-              <div className="flex items-start gap-8 w-[100%] flex-wrap">
+            <div className="boap-container max-w-[1200px] m-[0_auto] p-[0_2rem] flex flex-col gap-8">
+              <div className="flex items-start gap-8 [border-bottom:1px_solid_rgba(0,_112,_120,_0.2)] pb-16 w-[100%] flex-wrap">
                 <div className="[flex:0_0_auto] mt-[5px]">
                   <span className="w-[32px] h-[32px] [background:#007078] text-white rounded-[50%] flex justify-center items-center text-[0.9rem] font-bold">
                     3
@@ -259,20 +287,16 @@ export default function Home() {
                   </h3>
                 </div>
               </div>
-            </div>
-          </div>
-          <div className="boap-row-teal bg-ever-teal p-[4rem_0]">
-            <div className="boap-container max-w-[1200px] m-[0_auto] flex flex-col gap-16 p-[0_2rem]">
-              <div className="flex items-start gap-8 w-[100%] [border-bottom:1px_solid_rgba(255,_255,_255,_0.2)] pb-16 flex-wrap">
+              <div className="flex items-start gap-8 w-[100%] flex-wrap">
                 <div className="[flex:0_0_auto] mt-[5px]">
-                  <span className="w-[32px] h-[32px] [background:#FFC600] text-ever-teal rounded-[50%] flex justify-center items-center text-[0.9rem] font-bold">
+                  <span className="w-[32px] h-[32px] [background:#007078] text-white rounded-[50%] flex justify-center items-center text-[0.9rem] font-bold">
                     4
                   </span>
                 </div>
                 <div className="[flex:0_0_220px] mt-[8px]">
-                  <strong className="text-prime-yellow tracking-[1px] text-[1.1rem]">BEHAVIOURS</strong>
+                  <strong className="text-ever-teal tracking-[1px] text-[1.1rem]">BEHAVIOURS</strong>
                 </div>
-                <div className="[flex:1] min-w-[300px] flex gap-16 flex-wrap text-prime-yellow text-left">
+                <div className="[flex:1] min-w-[300px] flex gap-16 flex-wrap text-ever-teal text-left">
                   <h3 className="m-0 text-[length:clamp(1.1rem,_1.5vw,_1.4rem)] font-bold leading-[1]">
                     LEAD
                     <br />
@@ -295,6 +319,11 @@ export default function Home() {
                   </h3>
                 </div>
               </div>
+            </div>
+          </div>
+          <div className="boap-row-teal bg-ever-teal p-[4rem_0]">
+            <div className="boap-container max-w-[1200px] m-[0_auto] flex flex-col gap-16 p-[0_2rem]">
+      
               <div className="flex items-start gap-8 w-[100%] [border-bottom:1px_solid_rgba(255,_255,_255,_0.2)] pb-16 flex-wrap">
                 <div className="[flex:0_0_auto] mt-[5px]">
                   <span className="w-[32px] h-[32px] [background:#FFC600] text-ever-teal rounded-[50%] flex justify-center items-center text-[0.9rem] font-bold">

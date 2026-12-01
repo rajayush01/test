@@ -6,6 +6,7 @@ import TheGoodExpression from './pages/TheGoodExpression';
 import Touchpoints from './pages/Touchpoints';
 import TheGoodVoice from './pages/TheGoodVoice';
 import GoodEnergyPeople from './pages/GoodEnergyPeople';
+import { Gallery } from './pages/Gallery';
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
         {/* visualidentity.html in the original site is a byte-identical copy of thegoodvoice.html */}
         <Route path="/visual-identity" element={<TheGoodVoice />} />
         <Route path="/good-energy-people" element={<GoodEnergyPeople />} />
+        <Route path="/good-work-gallery" element={<Gallery />} />
         <Route path="*" element={<Home />} />
       </Route>
     </Routes>

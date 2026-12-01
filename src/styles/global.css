@@ -2757,3 +2757,72 @@ h1, h2, h3, h4, h5, h6 {
     cursor: pointer;
 }
 .search-hint .search-hint-chip:hover { color: #000; }
+
+
+
+
+/* Hub "Download Guidelines" button (Good Identity / Good Expression) */
+.guidelines-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 50px;
+  background: var(--ever-teal, #007078);
+  color: #fff;
+  font-family: 'Monda', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 2px solid var(--ever-teal, #007078);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.guidelines-btn:hover,
+.guidelines-btn:focus-visible {
+  background: #FFC627;
+  border-color: #FFC627;
+  color: #007078;
+}
+@media (max-width: 768px) {
+  .guidelines-btn { align-self: stretch; justify-content: center; }
+}
+
+/* ---- Homepage journeys: 3 cards per row ---- */
+.journeys-section .journeys-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+.journeys-section .journey-card {
+  min-height: 200px;
+  padding: 2rem 2rem 1.75rem;
+}
+@media (max-width: 1000px) {
+  .journeys-section .journeys-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+}
+@media (max-width: 640px) {
+  .journeys-section .journeys-grid { grid-template-columns: 1fr; }
+  .journeys-section .journey-card { min-height: 160px; }
+}
+
+/* ---- Search results ---- */
+.search-results-dropdown { max-height: 420px; }
+.search-result-item:hover,
+.search-result-item.is-active { background-color: rgba(0, 112, 120, 0.07); }
+.search-result-crumb {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #8a7a1f;
+}
+
+/* ---- Anchor offsets (sticky header + the reveal slide-up) ---- */
+.showcase-hub[id],
+.voice-text-card[id] { scroll-margin-top: 150px; }
+.showcase-container > section[id] { scroll-margin-top: 100px; }

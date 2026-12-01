@@ -19,7 +19,7 @@ export default function GoodEnergyPeople() {
           </div>
         </section>
         <div className="showcase-container pt-0">
-          <section>
+          <section id="employee-value-proposition">
             <div className="section-header mt-8">
               <h2>Employee Value Proposition</h2>
               <p>
@@ -29,7 +29,7 @@ export default function GoodEnergyPeople() {
             </div>
             <div className="evp-banner" />
           </section>
-          <section>
+          <section id="our-values">
             <div className="section-header mb-8">
               <h2>Our Values</h2>
               <p>A standardized set of 3 posters highlighting the core values that drive our daily operations and global mindset.</p>
@@ -78,7 +78,7 @@ export default function GoodEnergyPeople() {
               </div>
             </div>
           </section>
-          <section>
+          <section id="our-behaviours">
             <div className="section-header mb-8">
               <h2>Our Behaviours</h2>
               <p>A comprehensive set of 4 posters detailing the actionable behaviours expected across all our teams.</p>
@@ -122,7 +122,7 @@ export default function GoodEnergyPeople() {
               </div>
             </div>
           </section>
-          <section>
+          <section id="evp-posters">
             <div className="section-header mb-8">
               <h2>Employee Value Proposition</h2>
               <p>A set of 4 posters detailing the core principles of our EVP: Good Energy People.</p>
@@ -178,7 +178,7 @@ export default function GoodEnergyPeople() {
               </div>
             </div>
           </section>
-          <section>
+          <section id="culture-film">
             <div className="section-header mb-8">
               <h2>Culture Film</h2>
             </div>

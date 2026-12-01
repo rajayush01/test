@@ -5,13 +5,17 @@ import Header from './Header';
 export default function Layout() {
   const { pathname, hash } = useLocation();
 
-  // New page → start at the top (or at the #anchor if the link has one)
+  // New page → start at the top, or jump to the #section the link points at (instant, so it lands exactly)
   useEffect(() => {
-    if (hash) {
-      document.getElementById(hash.slice(1))?.scrollIntoView();
-    } else {
+    if (!hash) {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+      return;
     }
+    const id = decodeURIComponent(hash.slice(1));
+    const jump = () => document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: 'instant' as ScrollBehavior });
+    jump();
+    const t = window.setTimeout(jump, 150); // once more after fonts/layout settle
+    return () => window.clearTimeout(t);
   }, [pathname, hash]);
 
   return (

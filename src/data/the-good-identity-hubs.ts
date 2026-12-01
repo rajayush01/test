@@ -3,6 +3,7 @@ import type { Hub } from '../components/ShowcaseHub';
 export const hubs: Hub[] = [
   {
     "title": "The Suzlon Logo",
+    "guidelines": "/guidelines/suzlon-logo.pdf",
     "description": "The primary identifier of our brand, capturing our heritage and future in a single mark.",
     "items": [
       {
@@ -52,6 +53,7 @@ export const hubs: Hub[] = [
   },
   {
     "title": "The Promise Line",
+    "guidelines": "/guidelines/promise-line.pdf",
     "description": "The articulation of our commitment, designed to accompany and strengthen our visual communications.",
     "items": [
       {
@@ -100,6 +102,7 @@ export const hubs: Hub[] = [
   },
   {
     "title": "The Sum Design System",
+    "guidelines": "/guidelines/the-sum-design-system.pdf",
     "description": "Our proprietary visual device that creates a distinctive, ownable look across all touchpoints.",
     "items": [
       {
@@ -150,6 +153,7 @@ export const hubs: Hub[] = [
   },
   {
     "title": "Colours of Good",
+    "guidelines": "/guidelines/colours-of-good.pdf",
     "description": "The precise palette that gives our brand its distinctive warmth, energy, and reliable presence.",
     "items": [
       {
@@ -182,6 +186,7 @@ export const hubs: Hub[] = [
   },
   {
     "title": "Type with Clarity",
+    "guidelines": "/guidelines/type-with-clarity.pdf",
     "description": "Our typographic system designed for legibility, hierarchy, and a confident corporate voice.",
     "items": [
       {

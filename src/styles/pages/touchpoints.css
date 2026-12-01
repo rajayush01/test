@@ -144,8 +144,15 @@
             padding: 2rem; 
             background-color: transparent; 
             border-left: none; 
-            overflow-y: auto; 
+            overflow-y: auto;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none;
+            justify-content: safe center; 
             height: 100%; 
+        }
+
+        .showcase-controls::-webkit-scrollbar {
+            display: none; /* Chrome, Edge, Safari */
         }
 
         .showcase-info h2 {

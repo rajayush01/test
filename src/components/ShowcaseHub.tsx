@@ -1,4 +1,6 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import { slug } from '../lib/media';
 
 export interface HubItem {
   label: string;
@@ -11,6 +13,8 @@ export interface Hub {
   title: string;
   description: string;
   items: HubItem[];
+  /** Optional guidelines PDF for the whole hub. Drop the file into /public at this path. */
+  guidelines?: string;
 }
 
 /**
@@ -36,6 +40,16 @@ const Slide = memo(function Slide({ url, blinkFirst, clone }: { url: string; bli
 });
 
 export default function ShowcaseHub({ hub, mode }: { hub: Hub; mode: Mode }) {
+  const hubId = slug(hub.title);
+  const loc = useLocation();
+  // Arriving from search (#hub + state.tab) opens that tab first
+  const startTab = useRef(
+    (() => {
+      const tab = (loc.state as { tab?: string } | null)?.tab;
+      const i = loc.hash === `#${hubId}` && tab ? hub.items.findIndex((it) => it.label === tab) : -1;
+      return i > 0 ? i : 0;
+    })(),
+  );
   const [activeItem, setActiveItem] = useState(0);
   const [urls, setUrls] = useState<string[]>([]);
   const [blink, setBlink] = useState(false);
@@ -164,7 +178,7 @@ export default function ShowcaseHub({ hub, mode }: { hub: Hub; mode: Mode }) {
 
   // Default tab on mount; clean everything up on unmount
   useEffect(() => {
-    select(0);
+    select(startTab.current);
     return () => {
       clearTimers();
       stopAuto();
@@ -200,7 +214,7 @@ export default function ShowcaseHub({ hub, mode }: { hub: Hub; mode: Mode }) {
   };
 
   return (
-    <article className="showcase-hub reveal">
+    <article id={hubId} className="showcase-hub reveal">
       <div className="showcase-canvas" ref={canvasRef} onMouseEnter={onEnter} onMouseLeave={onLeave}>
         <div className="slider-track" ref={trackRef}>
           {urls.map((url, idx) => (
@@ -247,6 +261,11 @@ export default function ShowcaseHub({ hub, mode }: { hub: Hub; mode: Mode }) {
             </div>
           ))}
         </div>
+        {hub.guidelines && (
+          <a className="guidelines-btn" href={hub.guidelines} target="_blank" rel="noreferrer" download>
+            Download Guidelines <span aria-hidden="true">↓</span>
+          </a>
+        )}
       </div>
     </article>
   );

@@ -3,6 +3,7 @@ import type { Hub } from '../components/ShowcaseHub';
 export const hubs: Hub[] = [
   {
     "title": "Icons with Meaning",
+    "guidelines": "/guidelines/icons-with-meaning.pdf",
     "description": "Our iconography system is designed to be functional, clear, and distinct, helping users navigate information effortlessly while reflecting our new-age identity.",
     "items": [
       {
@@ -54,6 +55,7 @@ export const hubs: Hub[] = [
   },
   {
     "title": "Images with Warmth",
+    "guidelines": "/guidelines/images-with-warmth.pdf",
     "description": "Our photography style captures the human element and the scale of our impact, focusing on authenticity, natural energy, and the communities we empower.",
     "items": [
       {
@@ -95,6 +97,7 @@ export const hubs: Hub[] = [
   },
   {
     "title": "Motion with Purpose",
+    "guidelines": "/guidelines/motion-with-purpose.pdf",
     "description": "Bringing our brand to life across digital touchpoints with motion that feels natural, energetic, and purposefully paced.",
     "items": [
       {
@@ -126,6 +129,7 @@ export const hubs: Hub[] = [
   },
   {
     "title": "Layouts that Flow",
+    "guidelines": "/guidelines/layouts-that-flow.pdf",
     "description": "A structural grid system that ensures balance, guides the eye, and creates a consistent rhythm across all printed and digital brand communications.",
     "items": [
       {

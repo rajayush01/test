@@ -254,4 +254,60 @@
             }
         }
     
+        /* MOBILE: no flip. One card = poster image on top, content underneath. */
+        @media (max-width: 900px) {
+            .poster-item,
+            .poster-item:hover {
+                aspect-ratio: auto;
+                perspective: none;
+                cursor: default;
+                transform: none;
+                background: #fff;
+                border-radius: 12px;
+                overflow: hidden;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            }
+            .poster-item .flip-card-inner,
+            .poster-item:hover .flip-card-inner {
+                display: flex;
+                flex-direction: column;
+                height: auto;
+                transform: none;
+                transform-style: flat;
+                transition: none;
+                box-shadow: none;
+                border-radius: 0;
+            }
+            .flip-card-front {
+                position: relative;
+                width: 100%;
+                height: auto;
+                aspect-ratio: 1 / 1.1;
+                border-radius: 0;
+                background-size: cover;
+                background-position: center top;
+            }
+            .flip-card-back {
+                position: relative;
+                width: 100%;
+                height: auto;
+                transform: none;
+                -webkit-backface-visibility: visible;
+                backface-visibility: visible;
+                align-items: flex-start;
+                justify-content: flex-start;
+                text-align: left;
+                padding: 1.4rem 1.4rem 1.6rem;
+                border-radius: 0;
+            }
+            .flip-card-back h3 {
+                font-size: 1.15rem;
+                margin-bottom: 0.6rem;
+            }
+            .flip-card-back p {
+                font-size: 0.95rem;
+                line-height: 1.6;
+            }
+        }
+
 }
