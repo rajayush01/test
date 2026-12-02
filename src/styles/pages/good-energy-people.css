@@ -310,4 +310,21 @@
             }
         }
 
+
+        /* CTA footer: beige background only */
+        .support-section {
+            background-color: var(--humble-beige, #F8F4E1);
+            color: var(--ever-teal, #007078);
+        }
+        .support-section .support-content h2 {
+            color: var(--ever-teal, #007078);
+        }
+        .support-section .support-content p {
+            color: var(--ever-teal, #007078);
+            opacity: 0.85;
+        }
+        .support-section .contact-btn:hover {
+            background-color: var(--ever-teal, #007078);
+            color: var(--white, #fff);
+        }
 }

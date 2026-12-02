@@ -3,6 +3,10 @@ import { useTitle } from '../hooks/useTitle';
 import BrandSearch from '../components/BrandSearch';
 import ManifestoCarousel from '../components/ManifestoCarousel';
 
+// Paste the brand film's YouTube embed URL (e.g. https://www.youtube.com/embed/VIDEO_ID) or a local
+// video path (e.g. /Homepage Images/Brand Film.mp4). Leave empty to show the placeholder frame.
+const BRAND_FILM_SRC = '';
+
 export default function Home() {
   useTitle('Suzlon Brand Centre');
   return (
@@ -169,9 +173,9 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <div className="bg-humble-beige p-[4rem_0]">
-            <div className="boap-container max-w-[1200px] m-[0_auto] flex flex-col gap-16 p-[0_2rem]">
-              <div className="flex items-start gap-8 [border-bottom:1px_solid_rgba(0,_112,_120,_0.2)] pb-16 w-[100%] flex-wrap">
+          <div className="bg-humble-beige p-[3rem_0_2rem_0]">
+            <div className="boap-container max-w-[1200px] m-[0_auto] flex flex-col gap-8 p-[0_2rem]">
+              <div className="flex items-start gap-8 [border-bottom:1px_solid_rgba(0,_112,_120,_0.2)] pb-8 w-[100%] flex-wrap">
                 <div className="[flex:0_0_auto] mt-[5px]">
                   <span className="w-[32px] h-[32px] [background:#007078] text-white rounded-[50%] flex justify-center items-center text-[0.9rem] font-bold">
                     1
@@ -258,9 +262,9 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <div className="boap-row-yellow bg-prime-yellow p-[4rem_0]">
+          <div className="boap-row-yellow bg-prime-yellow p-[2rem_0]">
             <div className="boap-container max-w-[1200px] m-[0_auto] p-[0_2rem] flex flex-col gap-8">
-              <div className="flex items-start gap-8 [border-bottom:1px_solid_rgba(0,_112,_120,_0.2)] pb-16 w-[100%] flex-wrap">
+              <div className="flex items-start gap-8 [border-bottom:1px_solid_rgba(0,_112,_120,_0.2)] pb-8 w-[100%] flex-wrap">
                 <div className="[flex:0_0_auto] mt-[5px]">
                   <span className="w-[32px] h-[32px] [background:#007078] text-white rounded-[50%] flex justify-center items-center text-[0.9rem] font-bold">
                     3
@@ -321,10 +325,10 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <div className="boap-row-teal bg-ever-teal p-[4rem_0]">
-            <div className="boap-container max-w-[1200px] m-[0_auto] flex flex-col gap-16 p-[0_2rem]">
+          <div className="boap-row-teal bg-ever-teal p-[2rem_0_4rem_0]">
+            <div className="boap-container max-w-[1200px] m-[0_auto] flex flex-col gap-8 p-[0_2rem]">
       
-              <div className="flex items-start gap-8 w-[100%] [border-bottom:1px_solid_rgba(255,_255,_255,_0.2)] pb-16 flex-wrap">
+              <div className="flex items-start gap-8 w-[100%] [border-bottom:1px_solid_rgba(255,_255,_255,_0.2)] pb-8 flex-wrap">
                 <div className="[flex:0_0_auto] mt-[5px]">
                   <span className="w-[32px] h-[32px] [background:#FFC600] text-ever-teal rounded-[50%] flex justify-center items-center text-[0.9rem] font-bold">
                     5
@@ -395,6 +399,37 @@ export default function Home() {
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+        <section className="brand-film-section" id="brand-film">
+          <div className="brand-film-inner">
+            <div className="section-header">
+              <h2>Brand Film</h2>
+              <div className="accent-line" />
+            </div>
+            <div className="brand-film-frame">
+              {BRAND_FILM_SRC ? (
+                /\.(mp4|webm|mov)$/i.test(BRAND_FILM_SRC) ? (
+                  <video src={BRAND_FILM_SRC} controls playsInline preload="metadata" />
+                ) : (
+                  <iframe
+                    src={BRAND_FILM_SRC}
+                    title="Suzlon Brand Film"
+                    allow="autoplay; encrypted-media; picture-in-picture; web-share"
+                    allowFullScreen
+                  />
+                )
+              ) : (
+                <div className="brand-film-placeholder">
+                  <span className="play" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </span>
+                  <span>Brand film coming soon</span>
+                </div>
+              )}
             </div>
           </div>
         </section>

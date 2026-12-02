@@ -2771,7 +2771,8 @@ h1, h2, h3, h4, h5, h6 {
   gap: 0.5rem;
   margin-top: 0.75rem;
   padding: 0.8rem 1.6rem;
-  border-radius: 50px;
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
   background: var(--ever-teal, #007078);
   color: #fff;
   font-family: 'Monda', sans-serif;
@@ -2793,21 +2794,103 @@ h1, h2, h3, h4, h5, h6 {
   .guidelines-btn { align-self: stretch; justify-content: center; }
 }
 
-/* ---- Homepage journeys: 3 cards per row ---- */
+/* ---- Homepage journeys: 3 cards per row, roomier side margins, compact cards ---- */
+.journeys-section {
+  max-width: 1240px;
+  padding: 0 clamp(1.5rem, 8vw, 7rem);
+}
 .journeys-section .journeys-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.75rem;
+  gap: 1.5rem;
 }
 .journeys-section .journey-card {
-  min-height: 200px;
-  padding: 2rem 2rem 1.75rem;
+  min-height: 150px;
+  padding: 1.5rem 1.5rem 1.25rem;
+}
+.journeys-section .journey-card .need {
+  font-size: 0.88rem;
+  margin-bottom: 0.75rem;
+}
+.journeys-section .journey-card .action {
+  font-size: 1rem;
+}
+.journeys-section .journey-card .arrow {
+  font-size: 1.3rem;
 }
 @media (max-width: 1000px) {
   .journeys-section .journeys-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
 }
 @media (max-width: 640px) {
+  .journeys-section { padding: 0 1.5rem; }
   .journeys-section .journeys-grid { grid-template-columns: 1fr; }
-  .journeys-section .journey-card { min-height: 160px; }
+  .journeys-section .journey-card { min-height: 130px; }
+}
+
+/* ---- Homepage brand film (sits after the "Know more about Brand" CTA) ---- */
+.brand-film-section {
+  background-color: var(--humble-beige);
+  padding: 4.5rem clamp(1.5rem, 8vw, 7rem) 5rem;
+}
+.brand-film-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+.brand-film-section .section-header {
+  margin-bottom: 2rem;
+}
+.brand-film-section .section-header p {
+  color: var(--ever-teal);
+  opacity: 0.85;
+  max-width: 560px;
+  margin: 0.75rem 0 1rem;
+  line-height: 1.6;
+}
+.brand-film-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #000;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+  clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%);
+}
+.brand-film-frame iframe,
+.brand-film-frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+.brand-film-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: linear-gradient(135deg, rgba(0, 112, 120, 0.95), rgba(0, 70, 76, 0.98));
+  color: var(--white);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.95rem;
+}
+.brand-film-placeholder .play {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background-color: var(--prime-yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.brand-film-placeholder .play svg {
+  width: 28px;
+  height: 28px;
+  fill: var(--ever-teal);
+  margin-left: 4px;
 }
 
 /* ---- Search results ---- */
