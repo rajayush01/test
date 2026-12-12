@@ -284,7 +284,7 @@
                 height: auto;
                 aspect-ratio: 1 / 1.1;
                 border-radius: 0;
-                background-size: cover;
+                background-size: contain;
                 background-position: center top;
             }
             .flip-card-back {

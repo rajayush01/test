@@ -1,6 +1,8 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { slug } from '../lib/media';
+import MobileShowcaseMedia from './mobile-showcase/MobileShowcaseMedia';
+import { findMobileItem, showsPanelsOnAllScreens, useIsMobileViewport } from './mobile-showcase/useMobileShowcase';
 
 export interface HubItem {
   label: string;
@@ -55,6 +57,13 @@ export default function ShowcaseHub({ hub, mode }: { hub: Hub; mode: Mode }) {
   const [blink, setBlink] = useState(false);
   const [renderId, setRenderId] = useState(0);
   const [activeDot, setActiveDot] = useState(0);
+
+  // Nine hubs swap the image slider for live-text panels on phones (Colours of Good: on every screen size).
+  // Left side only; the right side is unchanged.
+  const isMobile = useIsMobileViewport();
+  const panelsEverywhere = showsPanelsOnAllScreens(hub.title);
+  const mobileItem = isMobile || panelsEverywhere ? findMobileItem(hub.title, hub.items[activeItem]?.label ?? '') : undefined;
+  const showPanels = mobileItem !== undefined;
 
   const trackRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
@@ -186,6 +195,14 @@ export default function ShowcaseHub({ hub, mode }: { hub: Hub; mode: Mode }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // The slider is not mounted while the mobile panels show, so when the screen grows back, start it afresh
+  const hadPanels = useRef(showPanels);
+  useEffect(() => {
+    if (hadPanels.current && !showPanels) select(activeItem);
+    hadPanels.current = showPanels;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showPanels]);
+
   const onDot = (idx: number) => {
     const s = st.current;
     const track = trackRef.current;
@@ -215,19 +232,23 @@ export default function ShowcaseHub({ hub, mode }: { hub: Hub; mode: Mode }) {
 
   return (
     <article id={hubId} className="showcase-hub reveal">
-      <div className="showcase-canvas" ref={canvasRef} onMouseEnter={onEnter} onMouseLeave={onLeave}>
-        <div className="slider-track" ref={trackRef}>
-          {urls.map((url, idx) => (
-            <Slide key={`${renderId}-${idx}`} url={url} blinkFirst={blink ? idx === 0 : undefined} />
-          ))}
-          {mode === 'loop' && urls.length > 1 && !blink && <Slide key={`${renderId}-clone`} url={urls[0]} clone />}
+      {mobileItem ? (
+        <MobileShowcaseMedia hubTitle={hub.title} tabLabel={hub.items[activeItem].label} item={mobileItem} fallback={hub.items[activeItem].media} fill={!isMobile} />
+      ) : (
+        <div className="showcase-canvas" ref={canvasRef} onMouseEnter={onEnter} onMouseLeave={onLeave}>
+          <div className="slider-track" ref={trackRef}>
+            {urls.map((url, idx) => (
+              <Slide key={`${renderId}-${idx}`} url={url} blinkFirst={blink ? idx === 0 : undefined} />
+            ))}
+            {mode === 'loop' && urls.length > 1 && !blink && <Slide key={`${renderId}-clone`} url={urls[0]} clone />}
+          </div>
+          <div className="slider-dots" style={{ display: urls.length > 1 ? 'flex' : 'none' }}>
+            {urls.map((_, idx) => (
+              <div key={`${renderId}-${idx}`} className={`dot ${idx === activeDot ? 'active' : ''}`} onClick={() => onDot(idx)} />
+            ))}
+          </div>
         </div>
-        <div className="slider-dots" style={{ display: urls.length > 1 ? 'flex' : 'none' }}>
-          {urls.map((_, idx) => (
-            <div key={`${renderId}-${idx}`} className={`dot ${idx === activeDot ? 'active' : ''}`} onClick={() => onDot(idx)} />
-          ))}
-        </div>
-      </div>
+      )}
 
       <div className="showcase-controls">
         <div className="showcase-info">

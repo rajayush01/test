@@ -135,10 +135,8 @@ export const hubs: Hub[] = [
       {
         "label": "Layout",
         "media": [
-          "/Homepage Images/Layouts that Flow/2x/Layout 1.png",
-          "/Homepage Images/Layouts that Flow/2x/Layout 2.png",
-          "/Homepage Images/Layouts that Flow/2x/Layout 3.png",
-          "/Homepage Images/Layouts that Flow/2x/Layout 4.png"
+          "/Homepage Images/Layouts that Flow/layout/grid-templates.webp",
+          "/Homepage Images/Layouts that Flow/layout/templates.webp",
         ]
       },
       {

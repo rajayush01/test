@@ -42,7 +42,7 @@ export const hubs: Hub[] = [
       {
         "label": "Social Media Assets",
         "media": [
-          "/Homepage Images/Social Media Assets/Media1.mp4",
+          // "/Homepage Images/Social Media Assets/Media1.mp4",
           "/Homepage Images/Social Media Assets/Social Media Assets 1.png",
           "/Homepage Images/Social Media Assets/Social Media Assets 2.png",
           "/Homepage Images/Social Media Assets/Social Media Assets 3.png",
@@ -77,8 +77,8 @@ export const hubs: Hub[] = [
       {
         "label": "Banners",
         "media": [
-          "/Homepage Images/Banner/Media3.mp4",
-          "/Homepage Images/Banner/Media2.mp4",
+          // "/Homepage Images/Banner/Media3.mp4",
+          // "/Homepage Images/Banner/Media2.mp4",
           "/Homepage Images/Banner/Banner 1.png",
           "/Homepage Images/Banner/Banner 2.png",
           "/Homepage Images/Banner/Banner 3.png",
@@ -132,9 +132,9 @@ export const hubs: Hub[] = [
       {
         "label": "Uniforms",
         "media": [
-          "/Homepage Images/Updated Files/Uniforms.png",
-          "/Homepage Images/Updated Files/Uniform 2.png",
-          "/Homepage Images/Updated Files/Uniform 3.png"
+          "/Homepage Images/Uniforms.png",
+          // "/Homepage Images/Uniform 2.png",
+          // "/Homepage Images/Uniform 3.png"
         ]
       }
     ]

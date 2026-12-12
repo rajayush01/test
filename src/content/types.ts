@@ -42,6 +42,8 @@ export interface ShowcaseItem {
   bars?: ProportionBar[];
   /** Visible text shown under each slide, one per media entry (e.g. the rule a Don't example illustrates). */
   captions?: string[];
+  /** Label before each caption. Defaults to "Don’t" (the Don'ts sections); set '' for plain captions. */
+  captionTag?: string;
   download?: Download;
   /** Shown instead of media when the files are not ready yet. */
   pendingNote?: string;
