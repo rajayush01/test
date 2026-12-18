@@ -45,6 +45,8 @@ export interface ShowcaseItem {
   /** Label before each caption. Defaults to "Don’t" (the Don'ts sections); set '' for plain captions. */
   captionTag?: string;
   download?: Download;
+  /** Logo chooser shown in place of the single download button (background + use, then the right files). */
+  chooser?: LogoChooser;
   /** Shown instead of media when the files are not ready yet. */
   pendingNote?: string;
   /** Short note shown under the item when active (e.g. font availability). */
@@ -180,7 +182,27 @@ export interface ShowcasePage {
 export interface NavItem {
   label: string;
   to: string;
+  /** Short task description shown as the subheading under the Good name (menu, homepage cards). */
+  detail: string;
   /** One line used by search and the homepage cards. */
   summary: string;
   keywords: string;
+}
+
+export type LogoBg = 'light' | 'dark';
+export type LogoUse = 'screen' | 'print';
+
+/** Pick a background and a use, get the matching logo files; the full pack stays one click away. */
+export interface LogoChooser {
+  heading: string;
+  backgroundLabel: string;
+  useLabel: string;
+  backgrounds: Record<LogoBg, string>;
+  uses: Record<LogoUse, string>;
+  /** Logo shown in the preview swatch for each background (served from public/). */
+  preview: Record<LogoBg, string>;
+  previewAlt: Record<LogoBg, string>;
+  /** Keyed `${background}-${use}`. */
+  results: Record<`${LogoBg}-${LogoUse}`, { note: string; downloads: Download[] }>;
+  pack: Download;
 }

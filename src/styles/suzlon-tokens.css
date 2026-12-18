@@ -1,0 +1,200 @@
+/*
+  Suzlon Design System — Design Tokens (CSS Custom Properties)
+  Generated from tokens/tokens.json — do not hand-edit values here without
+  updating the JSON source too.
+*/
+
+:root {
+  /* ---------- Color / Primary ---------- */
+  --color-teal: #007078;
+  --color-yellow: #FFC600;
+  --color-beige: #F8F4E1;
+
+  /* ---------- Color / Secondary ---------- */
+  --color-cyan: #0083C1;
+  --color-orange: #EE7623;
+  --color-green: #61A60E;
+
+  /* ---------- Color / Teal tint ramp ---------- */
+  --color-teal-90: #007E85;
+  --color-teal-80: #178C92;
+  --color-teal-70: #119CA1;
+  --color-teal-60: #4AA9A9;
+  --color-teal-50: #6DB7B7;
+  --color-teal-40: #8CC4C5;
+  --color-teal-30: #ACD1D2;
+  --color-teal-20: #C7E2E1;
+
+  /* ---------- Color / Yellow tint ramp ---------- */
+  --color-yellow-90: #FFCC00;
+  --color-yellow-80: #FFD123;
+  --color-yellow-70: #FFD74C;
+  --color-yellow-60: #FFDC68;
+  --color-yellow-50: #FFE182;
+  --color-yellow-40: #FFE79C;
+  --color-yellow-30: #FFEDB4;
+  --color-yellow-20: #FFF2CD;
+
+  /* ---------- Color / Secondary tint ramps ---------- */
+  --color-cyan-70: #00A8D4;
+  --color-cyan-50: #69C0E0;
+  --color-cyan-20: #C7E5F2;
+  --color-orange-70: #FA9F67;
+  --color-orange-50: #FFBA90;
+  --color-orange-20: #FFE3D1;
+  --color-green-70: #94C163;
+  --color-green-50: #B2D28E;
+  --color-green-20: #E0ECD1;
+
+  /* ---------- Color / Neutrals (extrapolated, teal-tinted) ---------- */
+  --color-neutral-0: #FFFFFF;
+  --color-neutral-50: #F8F4E1;
+  --color-neutral-100: #EEF2F1;
+  --color-neutral-200: #DCE4E4;
+  --color-neutral-300: #BFCDCF;
+  --color-neutral-400: #93A9AC;
+  --color-neutral-500: #6B888D;
+  --color-neutral-600: #4D6D73;
+  --color-neutral-700: #33535A;
+  --color-neutral-800: #1F3940;
+  --color-neutral-900: #12242A;
+
+  /* ---------- Color / Semantic (extrapolated mapping) ---------- */
+  --color-success: #61A60E;
+  --color-warning: #EE7623;
+  --color-error: #EE3423;
+  --color-info: #0083C1;
+  --color-success-subtle: #E0ECD1;
+  --color-warning-subtle: #FFE3D1;
+  --color-error-subtle: #FBDAD6;
+  --color-info-subtle: #C7E5F2;
+
+  /* ---------- Color / Interactive states (extrapolated) ---------- */
+  --color-primary-hover: #007E85;
+  --color-primary-active: #005358;
+  --color-accent-hover: #FFCC00;
+  --color-accent-active: #E6B200;
+  --color-disabled-bg: #DCE4E4;
+  --color-disabled-text: #93A9AC;
+  /* Two-tone focus ring. MEASURED 2026-07-17: Prime Yellow alone is only
+     1.43:1 against Humble Beige / 1.58:1 against white — fails WCAG 2.1
+     SC 1.4.11's 3:1 minimum for non-text UI. neutral-900 sits directly
+     against the element edge (14.5:1 against beige — passes everywhere)
+     and does the actual accessibility work; yellow is the decorative
+     outer halo carrying the brand color, not the contrast requirement. */
+  --color-focus-ring: #FFC600;
+  --color-focus-ring-contrast: #12242A;
+  --color-focus-ring-subtle: #FFF2CD;
+
+  /* ---------- Color / Text & surface aliases ---------- */
+  --color-text-primary: var(--color-neutral-900);
+  --color-text-secondary: var(--color-neutral-600);
+  --color-text-on-brand: var(--color-neutral-0);
+  --color-border: var(--color-neutral-300);
+  --color-surface: var(--color-neutral-0);
+  --color-surface-sunken: var(--color-neutral-100);
+  --color-canvas: var(--color-beige);
+
+  /* ---------- Typography ---------- */
+  --font-primary: 'Monda', sans-serif;
+  --font-system: 'Tahoma', Verdana, sans-serif;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --text-display-size: 56px;   --text-display-lh: 64px; --text-display-ls: 0.01em;
+  --text-h1-size: 44px;        --text-h1-lh: 52px;      --text-h1-ls: 0.01em;
+  --text-h2-size: 34px;        --text-h2-lh: 42px;      --text-h2-ls: 0.005em;
+  --text-h3-size: 26px;        --text-h3-lh: 34px;
+  --text-h4-size: 21px;        --text-h4-lh: 28px;
+  --text-h5-size: 18px;        --text-h5-lh: 26px;
+  --text-h6-size: 16px;        --text-h6-lh: 24px;
+  --text-body-lg-size: 18px;   --text-body-lg-lh: 28px;
+  --text-body-size: 16px;      --text-body-lh: 24px;
+  --text-body-sm-size: 14px;   --text-body-sm-lh: 20px;
+  --text-caption-size: 12px;   --text-caption-lh: 16px;
+  --text-overline-size: 12px;  --text-overline-lh: 16px; --text-overline-ls: 0.08em;
+
+  /* ---------- Spacing (4px base unit) ---------- */
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+  --space-10: 64px;
+  --space-11: 80px;
+  --space-12: 96px;
+
+  /* ---------- Radius ----------
+     Revised 2026-07-17: switched to a strictly sharp/near-sharp system
+     (Suzlon UI Design System.docx), replacing the earlier rounded scale.
+     none = cards/containers/image masks. xs = buttons/inputs (near-sharp).
+     full = pills only (badges/tags) — not covered by the sharp-corner rule. */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-full: 9999px;
+
+  /* ---------- Shadow (teal-tinted, subtle) ---------- */
+  --shadow-sm: 0 1px 2px rgba(18, 36, 42, 0.08);
+  --shadow-md: 0 4px 8px rgba(18, 36, 42, 0.10);
+  --shadow-lg: 0 8px 24px rgba(18, 36, 42, 0.12);
+  --shadow-xl: 0 16px 48px rgba(18, 36, 42, 0.16);
+
+  /* ---------- Breakpoints (reference only — used in media queries as literals) ---------- */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  /* ---------- Motion ----------
+     Standard easing revised 2026-07-17 to the 'Out-Quart' curve from
+     Suzlon UI Design System.docx (fast decisive start, precise
+     deceleration — "heavy engineering equipment stopping exactly on
+     target"). Durations remain the earlier extrapolated values. */
+  --duration-instant: 100ms;
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-moderate: 300ms;
+  --duration-slow: 400ms;
+  --ease-standard: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-entrance: cubic-bezier(0, 0, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* ---------- Interaction physics (added from Suzlon UI Design System.docx) ---------- */
+  --interaction-press-scale: 0.98;
+  --interaction-card-lift: -4px;
+  --interaction-icon-shift: 4px;
+
+  /* ---------- Layout / grid (added from Suzlon UI Design System.docx) ---------- */
+  --container-max-width: 1440px;
+  --gutter: var(--space-4);
+
+  /* ---------- Imagery (added from Suzlon UI Design System.docx) ---------- */
+  --imagery-text-overlay: linear-gradient(180deg, rgba(0, 112, 120, 0.8) 0%, rgba(0, 112, 120, 0.2) 100%);
+
+  /* ---------- Icon (per Suzlon Icon Guidelines v1.pdf) ----------
+     Colors reconciled to the core brand palette (2026-07-17): the icon
+     guide's own teal (#006B7B) / amber (#FFBE00) are no longer used —
+     icons now share Ever Teal / Prime Yellow with the rest of the system. */
+  --icon-color-structural: var(--color-teal);
+  --icon-color-accent: var(--color-yellow);
+  --icon-clear-space: 8px;
+  --icon-size-16: 16px;
+  --icon-size-24: 24px;
+  --icon-size-32: 32px;
+  --icon-size-48: 48px;
+  --icon-size-64: 64px;
+  --icon-size-96: 96px;
+}
+
+@media (min-width: 768px) {
+  :root { --gutter: var(--space-6); }
+}

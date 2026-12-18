@@ -10,6 +10,20 @@ export const alt: Record<MediaRef, string> = {
   'Logo clear space.png': 'Logo clear space: keep a clear zone equal to the height of the capital S on all four sides of the wordmark',
   'Colour Version 2.png': 'Primary version: teal Suzlon wordmark on a light background',
   'Colour Version 1.png': 'Secondary version: white Suzlon wordmark on a teal background',
+  'The Suzlon Logo/Placement and Backgrounds/On beige background.png': 'Teal Suzlon wordmark on a Humble Beige background',
+  'The Suzlon Logo/Placement and Backgrounds/On tints 1.png': 'Teal Suzlon wordmark on a light blue tint background',
+  'The Suzlon Logo/Placement and Backgrounds/On tints 2.png': 'Teal Suzlon wordmark on a light yellow tint background',
+  'The Suzlon Logo/Placement and Backgrounds/On imagery.png': 'Teal Suzlon wordmark over a bright photo of a technician looking out at wind turbines',
+  'The Suzlon Logo/Placement and Backgrounds/Exceptional case.png': 'White Suzlon wordmark over a dark blue photo of solar panels, the exceptional case for the white logo',
+  'The Suzlon Logo/Logo Donts/Logo Donts 1.png': 'Incorrect example: the Suzlon wordmark with a drop shadow',
+  'The Suzlon Logo/Logo Donts/Logo Donts 2.png': 'Incorrect example: the Suzlon wordmark filled with a grey-to-black gradient',
+  'The Suzlon Logo/Logo Donts/Logo Donts 3.png': 'Incorrect example: the Suzlon wordmark in yellow',
+  'The Suzlon Logo/Logo Donts/Logo Donts 4.png': 'Incorrect example: the Suzlon wordmark tilted at an angle over faded rotated copies',
+  'The Suzlon Logo/Logo Donts/Logo Donts 5.png': 'Incorrect example: the Suzlon wordmark broken onto two lines, SUZ above LON',
+  'The Suzlon Logo/Logo Donts/Logo Donts 6.png': 'Incorrect example: the Suzlon wordmark with the letters squeezed closer together',
+  'The Suzlon Logo/Logo Donts/Logo Donts 7.png': 'Incorrect example: the teal Suzlon wordmark over a teal sea photo where it is hard to see',
+  'The Suzlon Logo/Logo Donts/Logo Donts 8.png': 'Incorrect example: the Suzlon wordmark over a busy photo of engineers in hard hats beside turbine parts',
+  'The Suzlon Logo/Watermark/Watermark.png': 'The Suzlon wordmark rotated 45 degrees in pale teal at 20% opacity, and the same watermark used faintly across a Suzlon Energy Limited letterhead',
 
   // The Promise Line
   'The Promise Line/Promise Lock-ups/2x/Promise Lock-ups 1.png': 'One-tier promise line lock-up: Good Energies That Work on a single line in teal',
@@ -83,6 +97,10 @@ export const alt: Record<MediaRef, string> = {
   'Images with Warmth/Selection & Editing Guidance/2x/Selection & Editing Guidance 3.png': 'People in corporate settings: candid, smiling colleagues in bright offices',
   'Images with Warmth/Selection & Editing Guidance/2x/Selection & Editing Guidance 4.png': 'Portraits: people in relaxed, natural poses with clean backgrounds',
   'Images with Warmth/Selection & Editing Guidance/2x/Selection & Editing Guidance 5.png': 'Leadership portraits: composed, natural poses with directional lighting and plain backgrounds',
+  'Images with Warmth/Subjects/Spaces.png': 'Spaces: aerial view of a large solar farm, turbine blades and hubs in a factory yard, blades laid out in rows, and battery storage units beside solar panels',
+  'Images with Warmth/Subjects/Products.png': 'Products: a turbine nacelle being lifted by crane, low-angle views of turbine blades against blue sky, a close-up of solar cells and a blade tip',
+  'Images with Warmth/Subjects/Impact.png': 'Impact: a girl and her father under string lights, a woman charging an electric car, a child touching a lit glass panel, and a man fitting a light bulb',
+  'Images with Warmth/Subjects/CSR.png': 'CSR: a woman and a boy smiling outdoors, volunteers in green T-shirts collecting litter, and a team cleaning a riverbank',
   'Images with Warmth/Selection & Editing Guidance/2x/Selection & Editing Guidance 6.png#dont-1': 'A woman in a suit posing stiffly with folded arms in an office',
   'Images with Warmth/Selection & Editing Guidance/2x/Selection & Editing Guidance 6.png#do-1': 'A smiling older woman in a blue blouse in a softly lit office',
   'Images with Warmth/Selection & Editing Guidance/2x/Selection & Editing Guidance 6.png#dont-2': 'A woman on the phone at a cluttered desk covered in papers',
@@ -93,8 +111,12 @@ export const alt: Record<MediaRef, string> = {
   'Images with Warmth/Selection & Editing Guidance/2x/Selection & Editing Guidance 6.png#do-4': 'Close-up of smiling volunteers planting a sapling together',
 
   // Motion with Purpose
-  'Motion with Purpose/Pace & Behavior/2x/Pace & Behavior 1.png': 'How the Sum moves: diagonally, vertically and horizontally along its Energy Lines',
-  'Motion with Purpose/Pace & Behavior/2x/Pace & Behavior 2.png': 'Three frames showing the Energy Lines multiplying to form a pattern',
+  'Motion with Purpose/Pace & Behavior/2x/Pace & Behavior 1.png#a': 'The Sum moving diagonally from the top left to the bottom right along its Energy Lines',
+  'Motion with Purpose/Pace & Behavior/2x/Pace & Behavior 1.png#b': 'The Sum moving vertically from the top to the bottom along its Energy Lines',
+  'Motion with Purpose/Pace & Behavior/2x/Pace & Behavior 1.png#c': 'The Sum moving horizontally from left to right along its Energy Lines',
+  'Motion with Purpose/Pace & Behavior/2x/Pace & Behavior 2.png#d': 'A fading second Sum appears and its Energy Lines cross those of the first Sum',
+  'Motion with Purpose/Pace & Behavior/2x/Pace & Behavior 2.png#e': 'The Energy Lines multiplied: a second full-colour Sum sits where the lines cross',
+  'Motion with Purpose/Pace & Behavior/2x/Pace & Behavior 2.png#f': 'Three Sums joined by crossing Energy Lines, forming a diagonal pattern',
   "Motion with Purpose/2x/Don'ts.png#a": 'Incorrect example: two Sums with a dotted circular arrow showing them moving in a circle',
   "Motion with Purpose/2x/Don'ts.png#b": 'Incorrect example: dotted arrows showing the Sum jumping between three positions in a zig-zag',
   "Motion with Purpose/2x/Don'ts.png#c": 'Incorrect example: the Sum cut off at the right edge of the frame',
@@ -103,6 +125,8 @@ export const alt: Record<MediaRef, string> = {
   "Motion with Purpose/2x/Don'ts.png#f": 'Incorrect example: dotted arrows showing the Sum expanding outward from its centre',
 
   // Layouts that Flow
+  'Layouts that Flow/Layout/Grid Templates.png': 'Six poster templates in 2:3, 3:4, 1:1, 4:3, 3:2 and 16:9, shown on the layout grid: Suzlon logo, the headline The world will only be as good as the energies that drive it, a photo of a mother and child at a laptop, and the Sum',
+  'Layouts that Flow/Layout/Templates.png': 'The same six poster templates in 2:3, 3:4, 1:1, 4:3, 3:2 and 16:9 without the grid',
   'Layouts that Flow/Grids/2x/Grids 1.png': 'Layout grids for 2:3 portrait and 4:3 landscape formats',
   'Layouts that Flow/Grids/2x/Grids 2.png': 'Layout grids for 3:4 portrait and 1:1 square formats',
   'Layouts that Flow/Grids/2x/Grids 3.png': 'Layout grids for 3:2 and 16:9 landscape formats',
@@ -150,6 +174,10 @@ export const alt: Record<MediaRef, string> = {
 
 /** Gallery-only images. */
 export const galleryAlt: Record<MediaRef, string> = {
+  'WorkWithTheBest - Copy.jpg': 'Four colleagues smiling around a laptop at a table in a bright office',
+  'Good energy people.png': 'Four technicians in hard hats and high-visibility jackets laughing together outdoors',
+  'WindSolarStorage.jpg': 'Wind turbines, rows of solar panels and white battery storage units on green hills',
+  'WindSolarStorage 2.jpg': 'Wide view of wind turbines, solar arrays and battery storage across green hills at sunrise',
   'Gallery/Manifesto film poster.jpg': 'Final frame of the manifesto film: the Suzlon logo with Good Energies That Work and the business lines Wind, Solar and Storage',
   'Gallery/Promise animation poster.jpg': 'Frame from the promise line animation with the Sum',
   'Gallery/Print ad - The world is evolving (preview).png': 'Print ad: At this moment, the world’s evolving and so is energy, over a city skyline at night with light trails',

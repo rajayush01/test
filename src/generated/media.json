@@ -891,6 +891,30 @@
     "h": 227,
     "kind": "image"
   },
+  "Images with Warmth/Subjects/CSR.png": {
+    "src": "/media/images-with-warmth/subjects/csr.webp",
+    "w": 2000,
+    "h": 873,
+    "kind": "image"
+  },
+  "Images with Warmth/Subjects/Impact.png": {
+    "src": "/media/images-with-warmth/subjects/impact.webp",
+    "w": 2000,
+    "h": 873,
+    "kind": "image"
+  },
+  "Images with Warmth/Subjects/Products.png": {
+    "src": "/media/images-with-warmth/subjects/products.webp",
+    "w": 2000,
+    "h": 873,
+    "kind": "image"
+  },
+  "Images with Warmth/Subjects/Spaces.png": {
+    "src": "/media/images-with-warmth/subjects/spaces.webp",
+    "w": 2000,
+    "h": 873,
+    "kind": "image"
+  },
   "Layouts that Flow/Don'ts/2x/Donts 1.png#poster": {
     "src": "/media/layouts-that-flow/donts/donts-1-poster.webp",
     "w": 1234,
@@ -945,6 +969,18 @@
     "h": 586,
     "kind": "image"
   },
+  "Layouts that Flow/Layout/Grid Templates.png": {
+    "src": "/media/layouts-that-flow/layout/grid-templates.webp",
+    "w": 2000,
+    "h": 1180,
+    "kind": "image"
+  },
+  "Layouts that Flow/Layout/Templates.png": {
+    "src": "/media/layouts-that-flow/layout/templates.webp",
+    "w": 2000,
+    "h": 1180,
+    "kind": "image"
+  },
   "LeadByLearning.jpg": {
     "src": "/media/leadbylearning.webp",
     "w": 900,
@@ -954,13 +990,19 @@
   "Logo clear space.png": {
     "src": "/media/logo-clear-space.webp",
     "w": 2000,
-    "h": 1126,
+    "h": 791,
     "kind": "image"
   },
   "Main Banner - Copy.jpg": {
     "src": "/media/main-banner-copy.webp",
     "w": 1300,
     "h": 656,
+    "kind": "image"
+  },
+  "Main Banner 02.webp": {
+    "src": "/media/main-banner-02.webp",
+    "w": 1920,
+    "h": 540,
     "kind": "image"
   },
   "Main Banner.jpg": {
@@ -1025,16 +1067,40 @@
     "h": 490,
     "kind": "image"
   },
-  "Motion with Purpose/Pace & Behavior/2x/Pace & Behavior 1.png": {
-    "src": "/media/motion-with-purpose/pace-and-behavior/pace-and-behavior-1.webp",
-    "w": 2000,
-    "h": 1125,
+  "Motion with Purpose/Pace & Behavior/2x/Pace & Behavior 1.png#a": {
+    "src": "/media/motion-with-purpose/pace-and-behavior/pace-and-behavior-1-a.webp",
+    "w": 900,
+    "h": 1152,
     "kind": "image"
   },
-  "Motion with Purpose/Pace & Behavior/2x/Pace & Behavior 2.png": {
-    "src": "/media/motion-with-purpose/pace-and-behavior/pace-and-behavior-2.webp",
-    "w": 2000,
-    "h": 1125,
+  "Motion with Purpose/Pace & Behavior/2x/Pace & Behavior 1.png#b": {
+    "src": "/media/motion-with-purpose/pace-and-behavior/pace-and-behavior-1-b.webp",
+    "w": 900,
+    "h": 1148,
+    "kind": "image"
+  },
+  "Motion with Purpose/Pace & Behavior/2x/Pace & Behavior 1.png#c": {
+    "src": "/media/motion-with-purpose/pace-and-behavior/pace-and-behavior-1-c.webp",
+    "w": 900,
+    "h": 1148,
+    "kind": "image"
+  },
+  "Motion with Purpose/Pace & Behavior/2x/Pace & Behavior 2.png#d": {
+    "src": "/media/motion-with-purpose/pace-and-behavior/pace-and-behavior-2-d.webp",
+    "w": 900,
+    "h": 1148,
+    "kind": "image"
+  },
+  "Motion with Purpose/Pace & Behavior/2x/Pace & Behavior 2.png#e": {
+    "src": "/media/motion-with-purpose/pace-and-behavior/pace-and-behavior-2-e.webp",
+    "w": 900,
+    "h": 1148,
+    "kind": "image"
+  },
+  "Motion with Purpose/Pace & Behavior/2x/Pace & Behavior 2.png#f": {
+    "src": "/media/motion-with-purpose/pace-and-behavior/pace-and-behavior-2-f.webp",
+    "w": 900,
+    "h": 1148,
     "kind": "image"
   },
   "Office Branding.jpeg": {
@@ -1461,126 +1527,6 @@
     "h": 371,
     "kind": "image"
   },
-  "Type with Clarity/2x/Type with Clarity 1.png": {
-    "src": "/media/type-with-clarity/type-with-clarity-1.webp",
-    "w": 2000,
-    "h": 1125,
-    "kind": "image"
-  },
-  "Type with Clarity/2x/Type with Clarity 2.png": {
-    "src": "/media/type-with-clarity/type-with-clarity-2.webp",
-    "w": 2000,
-    "h": 1125,
-    "kind": "image"
-  },
-  "Type with Clarity/2x/Type with Clarity 3.png": {
-    "src": "/media/type-with-clarity/type-with-clarity-3.webp",
-    "w": 2000,
-    "h": 1125,
-    "kind": "image"
-  },
-  "Type with Clarity/2x/Type with Clarity 4.png": {
-    "src": "/media/type-with-clarity/type-with-clarity-4.webp",
-    "w": 1378,
-    "h": 624,
-    "kind": "image"
-  },
-  "WindSolarStorage 2.jpg": {
-    "src": "/media/windsolarstorage-2.webp",
-    "w": 1920,
-    "h": 576,
-    "kind": "image"
-  },
-  "WindSolarStorage.jpg": {
-    "src": "/media/windsolarstorage.webp",
-    "w": 1432,
-    "h": 1020,
-    "kind": "image"
-  },
-  "Word Template/Word-template-Aug-2026.png": {
-    "src": "/media/word-template/word-template-aug-2026.webp",
-    "w": 1191,
-    "h": 1684,
-    "kind": "image"
-  },
-  "WorkWithTheBest - Copy.jpg": {
-    "src": "/media/workwiththebest-copy.webp",
-    "w": 1300,
-    "h": 866,
-    "kind": "image"
-  },
-  "WorkWithTheBest.jpg": {
-    "src": "/media/workwiththebest.webp",
-    "w": 900,
-    "h": 1350,
-    "kind": "image"
-  },
-  "boldly.jpg": {
-    "src": "/media/boldly.webp",
-    "w": 900,
-    "h": 1350,
-    "kind": "image"
-  },
-  "care.jpg": {
-    "src": "/media/care.webp",
-    "w": 900,
-    "h": 1350,
-    "kind": "image"
-  },
-  "the good expression.jpg": {
-    "src": "/media/the-good-expression.webp",
-    "w": 1920,
-    "h": 374,
-    "kind": "image"
-  },
-  "Layouts that Flow/Layout/Grid Templates.png": {
-    "src": "/media/layouts-that-flow/layout/grid-templates.webp",
-    "w": 2000,
-    "h": 1180,
-    "kind": "image"
-  },
-  "Layouts that Flow/Layout/Templates.png": {
-    "src": "/media/layouts-that-flow/layout/templates.webp",
-    "w": 2000,
-    "h": 1180,
-    "kind": "image"
-  },
-  "Motion with Purpose/Pace & Behavior/2x/Pace & Behavior 1.png#a": {
-    "src": "/media/motion-with-purpose/pace-and-behavior/pace-and-behavior-1-a.webp",
-    "w": 900,
-    "h": 1152,
-    "kind": "image"
-  },
-  "Motion with Purpose/Pace & Behavior/2x/Pace & Behavior 1.png#b": {
-    "src": "/media/motion-with-purpose/pace-and-behavior/pace-and-behavior-1-b.webp",
-    "w": 900,
-    "h": 1148,
-    "kind": "image"
-  },
-  "Motion with Purpose/Pace & Behavior/2x/Pace & Behavior 1.png#c": {
-    "src": "/media/motion-with-purpose/pace-and-behavior/pace-and-behavior-1-c.webp",
-    "w": 900,
-    "h": 1148,
-    "kind": "image"
-  },
-  "Motion with Purpose/Pace & Behavior/2x/Pace & Behavior 2.png#d": {
-    "src": "/media/motion-with-purpose/pace-and-behavior/pace-and-behavior-2-d.webp",
-    "w": 900,
-    "h": 1148,
-    "kind": "image"
-  },
-  "Motion with Purpose/Pace & Behavior/2x/Pace & Behavior 2.png#e": {
-    "src": "/media/motion-with-purpose/pace-and-behavior/pace-and-behavior-2-e.webp",
-    "w": 900,
-    "h": 1148,
-    "kind": "image"
-  },
-  "Motion with Purpose/Pace & Behavior/2x/Pace & Behavior 2.png#f": {
-    "src": "/media/motion-with-purpose/pace-and-behavior/pace-and-behavior-2-f.webp",
-    "w": 900,
-    "h": 1148,
-    "kind": "image"
-  },
   "The Suzlon Logo/Logo Donts/Logo Donts 1.png": {
     "src": "/media/the-suzlon-logo/logo-donts/logo-donts-1.webp",
     "w": 782,
@@ -1657,6 +1603,84 @@
     "src": "/media/the-suzlon-logo/placement-and-backgrounds/on-tints-2.webp",
     "w": 800,
     "h": 625,
+    "kind": "image"
+  },
+  "The Suzlon Logo/Watermark/Watermark.png": {
+    "src": "/media/the-suzlon-logo/watermark/watermark.webp",
+    "w": 2000,
+    "h": 858,
+    "kind": "image"
+  },
+  "Type with Clarity/2x/Type with Clarity 1.png": {
+    "src": "/media/type-with-clarity/type-with-clarity-1.webp",
+    "w": 2000,
+    "h": 1125,
+    "kind": "image"
+  },
+  "Type with Clarity/2x/Type with Clarity 2.png": {
+    "src": "/media/type-with-clarity/type-with-clarity-2.webp",
+    "w": 2000,
+    "h": 1125,
+    "kind": "image"
+  },
+  "Type with Clarity/2x/Type with Clarity 3.png": {
+    "src": "/media/type-with-clarity/type-with-clarity-3.webp",
+    "w": 2000,
+    "h": 1125,
+    "kind": "image"
+  },
+  "Type with Clarity/2x/Type with Clarity 4.png": {
+    "src": "/media/type-with-clarity/type-with-clarity-4.webp",
+    "w": 1378,
+    "h": 624,
+    "kind": "image"
+  },
+  "WindSolarStorage 2.jpg": {
+    "src": "/media/windsolarstorage-2.webp",
+    "w": 1920,
+    "h": 576,
+    "kind": "image"
+  },
+  "WindSolarStorage.jpg": {
+    "src": "/media/windsolarstorage.webp",
+    "w": 1432,
+    "h": 1020,
+    "kind": "image"
+  },
+  "Word Template/Word-template-Aug-2026.png": {
+    "src": "/media/word-template/word-template-aug-2026.webp",
+    "w": 1191,
+    "h": 1684,
+    "kind": "image"
+  },
+  "WorkWithTheBest - Copy.jpg": {
+    "src": "/media/workwiththebest-copy.webp",
+    "w": 1300,
+    "h": 866,
+    "kind": "image"
+  },
+  "WorkWithTheBest.jpg": {
+    "src": "/media/workwiththebest.webp",
+    "w": 900,
+    "h": 1350,
+    "kind": "image"
+  },
+  "boldly.jpg": {
+    "src": "/media/boldly.webp",
+    "w": 900,
+    "h": 1350,
+    "kind": "image"
+  },
+  "care.jpg": {
+    "src": "/media/care.webp",
+    "w": 900,
+    "h": 1350,
+    "kind": "image"
+  },
+  "the good expression.jpg": {
+    "src": "/media/the-good-expression.webp",
+    "w": 1920,
+    "h": 374,
     "kind": "image"
   }
 }

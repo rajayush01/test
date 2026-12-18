@@ -4,13 +4,24 @@
  *  - Manifesto film: the 28-second film on the suzlon.com homepage (suzlon-com-snapshot, Oct 2026 upload).
  *  - Print ad previews: low-resolution images from "Brand health and campaign effectiveness_Suzlon_Post campaign" (13 Oct 2026).
  *    Replace with final artwork when available.
- *  - Everything else: assets already in the Brand Center.
+ *  - Everything else: assets already in the Brand Centre.
  */
 import type { Link, MediaRef } from './types';
 import { requestMailto } from './site';
-import { TBF } from '../lib/tbf';
 
 export type GalleryType = 'film' | 'vignette' | 'print' | 'outdoor' | 'social' | 'spaces' | 'product' | 'posters';
+
+export type PhotoCategory = 'turbines' | 'sites' | 'people' | 'bess-solar';
+
+/** Photo library entry. Set `rights` once usage rights are confirmed; only then is the download offered. */
+export interface LibraryPhoto {
+  title: string;
+  category: PhotoCategory;
+  image: MediaRef;
+  description: string;
+  /** Usage rights, e.g. "Internal and external use. Credit: …" [TO BE FILLED BY USER]; visitors see rightsPending until set. */
+  rights?: string;
+}
 
 export interface GalleryItem {
   title: string;
@@ -22,7 +33,8 @@ export interface GalleryItem {
   media?: MediaRef[];
   /** External link (e.g. YouTube) instead of the viewer. */
   link?: Link;
-  /** Shown on cards whose files are not in the Brand Center yet. */
+  /** Shown on cards whose files are not in the Brand Centre yet. */
+  /** Internal note on what is missing [TO BE FILLED BY USER]; visitors see only "Coming soon". */
   pending?: string;
   /** Small label on the card, e.g. "28 sec" or "Preview". */
   meta?: string;
@@ -30,7 +42,7 @@ export interface GalleryItem {
 
 export const gallery = {
   path: '/good-work-gallery',
-  metaTitle: 'Good Work Gallery | Suzlon Brand Center',
+  metaTitle: 'Good Work Gallery | Suzlon Brand Centre',
   hero: {
     title: 'Good Work Gallery',
     subtitle: 'The Good Energies That Work campaign in action: films, print, outdoor, digital, spaces and posters. Use it for reference and inspiration.',
@@ -55,17 +67,50 @@ export const gallery = {
   close: 'Close',
   comingSoon: 'Coming soon',
   disclaimer: 'For reference only. These examples show the campaign as it ran. Don’t reuse these images or films without approval; ask the Brand team for files and usage rights.',
-  requestFiles: { label: 'Request campaign files', href: requestMailto('Brand Center: campaign files request') } satisfies Link,
+  requestFiles: { label: 'Request campaign files', href: requestMailto('Brand Centre: campaign files request') } satisfies Link,
+
+  /**
+   * Photo library (2 Dec 2026): standalone photos already in the Brand Centre, grouped by category.
+   * Usage rights for every photo [TO BE FILLED BY USER]; more photos per category [TO BE FILLED BY USER].
+   */
+  photos: {
+    id: 'photo-library',
+    heading: 'Photo library',
+    intro: 'Photos by category, with usage rights for each. Follow the Images with Warmth guidelines when you choose and edit a photo.',
+    guidelines: { label: 'Photography guidelines', href: '/the-good-expression#images-with-warmth' } satisfies Link,
+    filterLabel: 'Photo category',
+    all: 'All photos',
+    count: (n: number) => `${n} ${n === 1 ? 'photo' : 'photos'}`,
+    categories: {
+      turbines: 'Turbines',
+      sites: 'Sites',
+      people: 'People',
+      'bess-solar': 'BESS & solar',
+    } satisfies Record<PhotoCategory, string>,
+    rightsLabel: 'Usage rights:',
+    rightsPending: 'Coming soon. Ask the Brand team before using this photo.',
+    request: { label: 'Request this photo', href: (title: string) => requestMailto(`Brand Centre: photo request, ${title}`) },
+    download: 'Download photo',
+    items: [
+      { category: 'turbines', title: 'Turbine nacelle', image: 'Product Branding.jpg', description: 'Suzlon wordmark on a wind turbine nacelle against the sky.' },
+      { category: 'sites', title: 'Factory entrance', image: 'Site Branding.jpeg', description: 'Suzlon factory with the building wordmark and entrance sign.' },
+      { category: 'sites', title: 'Office reception', image: 'Office Branding.jpeg', description: 'Reception wall with the logo and promise line.' },
+      { category: 'people', title: 'Team at work', image: 'WorkWithTheBest - Copy.jpg', description: 'Colleagues working together around a laptop in a bright office.' },
+      { category: 'people', title: 'Field technicians', image: 'Good energy people.png', description: 'Technicians in safety gear sharing a moment on site.' },
+      { category: 'bess-solar', title: 'Wind, solar and storage', image: 'WindSolarStorage.jpg', description: 'Hybrid site with turbines, solar panels and battery storage units.' },
+      { category: 'bess-solar', title: 'Hybrid renewable park', image: 'WindSolarStorage 2.jpg', description: 'Wide view of turbines, solar arrays and storage on green hills.' },
+    ] satisfies LibraryPhoto[] as LibraryPhoto[],
+  },
 
   items: [
     // Brand films
     { type: 'film', title: 'Good Energies That Work: manifesto film', meta: '28 sec', thumb: 'Gallery/Manifesto film poster.jpg', media: ['Gallery/Manifesto film.mp4'], description: 'The campaign manifesto: the world will only be as good as the energies that drive it, ending on the full-stack Suzlon lock-up. Runs on the suzlon.com homepage.' },
-    { type: 'film', title: 'Campaign film', meta: '30 sec', description: 'The lead campaign film that brings the full story and its key messages together.', pending: TBF('link or file for the 30-second campaign film') },
+    { type: 'film', title: 'Campaign film', meta: '30 sec', description: 'The lead campaign film that brings the full story and its key messages together.', pending: 'link or file for the 30-second campaign film' },
     { type: 'film', title: 'Culture film', meta: 'YouTube', description: 'Our values and behaviours brought to life by Suzlon people.', link: { label: 'Watch on YouTube', href: 'https://www.youtube.com/watch?v=ioabYpRdazY', external: true } },
 
     // Vignettes
     { type: 'vignette', title: 'Promise line reveal', meta: '8 sec', thumb: 'Gallery/Promise animation poster.jpg', media: ['Promise/BrandPromise.mp4'], description: 'Short animation revealing Good Energies That Work with the Sum.' },
-    { type: 'vignette', title: 'Campaign vignettes', description: 'Short-format cut-downs of the campaign film for social and digital.', pending: TBF('vignette files or links') },
+    { type: 'vignette', title: 'Campaign vignettes', description: 'Short-format cut-downs of the campaign film for social and digital.', pending: 'vignette files or links' },
 
     // Print
     { type: 'print', title: 'At this moment, the world’s evolving', meta: 'Preview', thumb: 'Gallery/Print ad - The world is evolving (preview).png', description: 'Double-spread print ad telling the full-stack renewable energy story: wind, storage, RE development and asset management. Low-resolution preview until final artwork is added.' },

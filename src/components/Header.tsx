@@ -1,73 +1,55 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { site } from '../content/site';
 
-const NAV = [
-  { to: '/good-energy-people', label: 'The Good Energy People' },
-  { to: '/the-good-identity', label: 'The Good Identity' },
-  { to: '/the-good-expression', label: 'The Good Expression' },
-  { to: '/touchpoints', label: 'Good at Every Touchpoint' },
-  { to: '/the-good-voice', label: 'Speak with Goodness' },
-  { to: '/good-work-gallery', label: 'Good Work Gallery' },
-];
-
-export default function Header() {
+export function Header() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
-
+  const toggle = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
   useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    panel.current?.querySelector('a')?.focus();
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key === 'Escape') { setOpen(false); toggle.current?.focus(); }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
 
   return (
-    <header className="main-header">
-      <div className="logo">
-        <Link to="/">
-          <img src="/Homepage Images/Suzlon-logo/Suzlon-logo-JPG.jpg" alt="Suzlon Logo" className="md:h-[45px] h-[35px] border-none" />
+    <header className="site-header">
+      <div className="site-header__inner">
+        <Link to="/" className="site-header__logo" aria-label={site.logoAlt}>
+          <img src={site.logo} alt="" width={191} height={26} />
         </Link>
-      </div>
-
-      {/* Desktop navigation — identical markup/classes to the original, so the underline hover etc. still apply */}
-      <nav className="nav-links max-[1100px]:hidden" aria-label="Primary">
-        {NAV.map((item) => (
-          <NavLink key={item.to} to={item.to} className={({ isActive }) => (isActive ? 'active-nav' : undefined)}>
-            {item.label}
-          </NavLink>
-        ))}
-      </nav>
-
-      {/* Mobile / tablet: the original simply hid the links below 768px; this gives them a menu instead */}
-      <button
-        type="button"
-        aria-label={open ? 'Close menu' : 'Open menu'}
-        aria-expanded={open}
-        aria-controls="mobile-nav"
-        onClick={() => setOpen((o) => !o)}
-        className="hidden max-[1100px]:flex flex-col justify-center items-center gap-[5px] w-11 h-11 -mr-2 bg-transparent border-none cursor-pointer"
-      >
-        <span className={`block h-[2px] w-6 bg-ever-teal transition-transform duration-300 ${open ? 'translate-y-[7px] rotate-45' : ''}`} />
-        <span className={`block h-[2px] w-6 bg-ever-teal transition-opacity duration-300 ${open ? 'opacity-0' : ''}`} />
-        <span className={`block h-[2px] w-6 bg-ever-teal transition-transform duration-300 ${open ? '-translate-y-[7px] -rotate-45' : ''}`} />
-      </button>
-
-      {open && (
-        <nav
-          id="mobile-nav"
-          aria-label="Mobile"
-          className="min-[1101px]:hidden absolute left-0 right-0 top-full flex flex-col bg-white shadow-[0_14px_30px_rgba(0,112,120,0.12)]"
-        >
-          {NAV.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className={({ isActive }) =>
-                `block px-[5vw] py-4 text-[0.85rem] font-bold uppercase tracking-[0.5px] text-ever-teal no-underline border-t border-[rgba(0,112,120,0.1)] ${
-                  isActive ? 'bg-humble-beige shadow-[inset_4px_0_0_#FFC600]' : ''
-                }`
-              }
-            >
-              {item.label}
-            </NavLink>
-          ))}
+        <nav className="site-nav" aria-label="Main">
+          <ul className="site-nav__inline">
+            {site.nav.map((n) => (
+              <li key={n.to}><NavLink to={n.to}><span className="site-nav__label">{n.label}</span><span className="site-nav__detail">{n.detail}</span></NavLink></li>
+            ))}
+          </ul>
+          <button
+            ref={toggle}
+            type="button"
+            className="site-nav__toggle"
+            aria-expanded={open}
+            aria-controls="site-nav-panel"
+            aria-label={open ? site.menuCloseLabel : site.menuLabel}
+            onClick={() => setOpen((o) => !o)}
+          >
+            <span aria-hidden="true" className={`burger${open ? ' burger--open' : ''}`}><span /><span /><span /></span>
+          </button>
         </nav>
-      )}
+      </div>
+      <div id="site-nav-panel" className="site-nav__panel" hidden={!open} ref={panel}>
+        <ul>
+          {site.nav.map((n) => (
+            <li key={n.to}><NavLink to={n.to}><span className="site-nav__label">{n.label}</span><span className="site-nav__detail">{n.detail}</span></NavLink></li>
+          ))}
+        </ul>
+      </div>
     </header>
   );
 }

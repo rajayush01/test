@@ -1,0 +1,4 @@
+{
+  "rewrites": [{ "source": "/((?!media/|downloads/|fonts/|assets/).*)", "destination": "/index.html" }],
+  "redirects": [{ "source": "/visual-identity", "destination": "/the-good-identity#colours-of-good", "permanent": true }]
+}

@@ -1,0 +1,11 @@
+
+/* HTML export additions */
+[hidden] { display: none !important; }
+.sl-item { display: contents; }
+.lockups__slide.sl-item, .pair.sl-item { display: flex; }
+.pair.sl-item { display: grid; }
+.lockups--narrow { display: none; }
+@media (max-width: 767px) {
+  .lockups--wide { display: none; }
+  .lockups--narrow { display: block; }
+}
